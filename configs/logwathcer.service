@@ -1,0 +1,15 @@
+
+[Unit]
+Description=Service Logwatcher de Surveillance SSH
+After=network.target syslog.target
+
+[Service]
+Type=simple
+User=root
+
+ExecStart=/bin/bash /home/vboxuser/linux-admin-b2-abderraouf-mecibah/scripts/logwatcher.sh
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target
